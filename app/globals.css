@@ -1,0 +1,37 @@
+/* Base styles for the dashboard (T4.3). Mirrors the handoff's global block:
+   warm off-white page, Plus Jakarta Sans (loaded via next/font as
+   --font-jakarta), and the custom scrollbar the scrollable main column uses. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f1f0ec;
+  color: #191714;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(108, 76, 240, 0.16);
+}
+
+.scz::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scz::-webkit-scrollbar-thumb {
+  background: #dcd9d1;
+  border-radius: 8px;
+  border: 3px solid #f1f0ec;
+}

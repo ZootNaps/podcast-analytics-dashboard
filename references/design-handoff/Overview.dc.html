@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F1F0EC;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#191714;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(108,76,240,.16)}
+  .scz::-webkit-scrollbar{width:10px;height:10px}
+  .scz::-webkit-scrollbar-thumb{background:#DCD9D1;border-radius:8px;border:3px solid #F1F0EC}
+</style>
+</helmet>
+
+<div data-screen-label="Show overview" style="display:flex;height:100vh;overflow:hidden">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside style="width:236px;flex:none;background:#FFFFFF;border-right:1px solid #ECEAE4;display:flex;flex-direction:column;padding:20px 16px">
+    <div style="display:flex;align-items:center;gap:10px;padding:4px 6px 20px">
+      <div style="width:30px;height:30px;border-radius:9px;background:{{ accent }};display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px">K</div>
+      <span style="font-weight:800;font-size:16px;letter-spacing:-.02em">KPN</span>
+      <span style="margin-left:auto;font-size:10px;font-weight:600;color:#8B867D;border:1px solid #ECEAE4;border-radius:20px;padding:2px 8px">Network</span>
+    </div>
+
+    <button style="display:flex;align-items:center;gap:10px;width:100%;background:#F7F6F3;border:1px solid #ECEAE4;border-radius:12px;padding:9px 11px;cursor:pointer;text-align:left;font-family:inherit">
+      <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#191714,#3A3733);flex:none"></div>
+      <div style="line-height:1.15;min-width:0">
+        <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">The ONE Thing Podcast</div>
+        <div style="font-size:10.5px;color:#8B867D">Switch show</div>
+      </div>
+      <span style="margin-left:auto;color:#8B867D;font-size:12px">⌄</span>
+    </button>
+
+    <nav style="display:flex;flex-direction:column;gap:3px;margin-top:18px">
+      <a style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;background:{{ accentSoft }};color:{{ accent }}"><span style="width:15px;height:15px;border-radius:5px;background:currentColor;opacity:.9"></span>Overview</a>
+      <a style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;color:#77726A"><span style="width:15px;height:15px;border-radius:5px;border:1.5px solid #C7C3BA"></span>Episodes</a>
+      <a style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;color:#77726A"><span style="width:15px;height:15px;border-radius:5px;border:1.5px solid #C7C3BA"></span>Audience</a>
+      <a style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;color:#77726A"><span style="width:15px;height:15px;border-radius:5px;border:1.5px solid #C7C3BA"></span>Platforms</a>
+      <a style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;color:#77726A"><span style="width:15px;height:15px;border-radius:5px;border:1.5px solid #C7C3BA"></span>Reports</a>
+    </nav>
+
+    <div style="margin-top:auto;border-top:1px solid #F0EEE8;padding-top:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;color:#A8A399;text-transform:uppercase;margin-bottom:9px;padding:0 4px">Connected sources</div>
+      <div style="display:flex;flex-direction:column;gap:7px;padding:0 4px">
+        <div style="display:flex;align-items:center;gap:9px;font-size:12px;color:#4A463F"><span style="width:8px;height:8px;border-radius:3px;background:#F2683C"></span>Megaphone<span style="margin-left:auto;font-size:10px;color:#1B9E4B;font-weight:600">● Nightly</span></div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:12px;color:#4A463F"><span style="width:8px;height:8px;border-radius:3px;background:#F5333F"></span>YouTube<span style="margin-left:auto;font-size:10px;color:#1B9E4B;font-weight:600">● Nightly</span></div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:12px;color:#4A463F"><span style="width:8px;height:8px;border-radius:3px;background:#1DB954"></span>Spotify<span style="margin-left:auto;font-size:10px;color:#1B9E4B;font-weight:600">● Nightly</span></div>
+      </div>
+      <div style="font-size:10px;color:#A8A399;margin-top:10px;padding:0 4px;line-height:1.5">Apple Podcasts listening is counted inside Megaphone downloads.</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="scz" style="flex:1;overflow-y:auto;padding:22px 30px 60px">
+
+    <!-- top control strip -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="position:relative;display:inline-flex;align-items:center">
+          <select onChange="{{ setTf }}" value="{{ tf }}" style="appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13px;font-weight:700;color:#191714;background:#FFFFFF;border:1px solid #E4E1DA;border-radius:11px;padding:9px 34px 9px 14px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.03)">
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="all">All time (2017 →)</option>
+          </select>
+          <span style="position:absolute;right:13px;pointer-events:none;color:#8B867D;font-size:11px">⌄</span>
+        </div>
+        <span style="font-size:12px;color:#A8A399">Overview · The ONE Thing Podcast</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-style:italic;color:#A8A399">
+          <span style="width:14px;height:14px;border-radius:50%;border:1px solid #C7C3BA;display:grid;place-items:center;font-size:9px;font-style:normal;color:#A8A399">i</span>
+          Sources lag 1–3 days — the freshest days settle upward
+        </span>
+        <span style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#8B867D;background:#F7F6F3;border:1px solid #EDEBE5;border-radius:20px;padding:6px 12px">
+          <span style="width:7px;height:7px;border-radius:50%;background:#1B9E4B"></span>As of Oct 11 · nightly sync
+        </span>
+        <button style="font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:#191714;border:none;border-radius:11px;padding:9px 16px;cursor:pointer">Export</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW KPI CARD -->
+    <section style="background:#FFFFFF;border:1px solid #ECEAE4;border-radius:20px;padding:26px 26px 28px;box-shadow:0 1px 2px rgba(0,0,0,.03)">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px">
+        <div style="display:flex;gap:14px">
+          <div style="width:42px;height:42px;border-radius:12px;background:{{ accentSoft }};display:grid;place-items:center;flex:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ accent }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1a10 10 0 0 1 0-14.2"></path><path d="M7.8 16.2a6 6 0 0 1 0-8.4"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8a6 6 0 0 1 0 8.4"></path><path d="M19.1 4.9a10 10 0 0 1 0 14.2"></path></svg>
+          </div>
+          <div>
+            <h1 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em">Overview</h1>
+            <p style="margin:3px 0 0;font-size:13px;color:#8B867D">Key performance indicators for your show · {{ tfLabel }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="8">
+          <div style="background:#F8F7F4;border:1px solid #EDEBE5;border-radius:14px;padding:16px 16px 15px;display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12.5px;font-weight:600;color:#77726A">{{ k.label }}</span>
+              <span style="width:15px;height:15px;border-radius:50%;border:1px solid #D7D3CA;display:grid;place-items:center;font-size:9px;color:#B0ABA1;cursor:help">i</span>
+            </div>
+            <div style="font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1">{{ k.value }}</div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px">
+              <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:{{ k.deltaColor }};background:{{ k.deltaBg }};border-radius:7px;padding:3px 7px">{{ k.arrow }} {{ k.deltaText }}</span>
+              <sc-if value="{{ showSpark }}" hint-placeholder-val="{{ true }}">
+                <svg viewBox="0 0 64 22" width="64" height="22" preserveAspectRatio="none" style="overflow:visible"><polyline points="{{ k.spark }}" fill="none" stroke="{{ k.color }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline></svg>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- PLAYS OVER TIME (stitched timeline in all-time mode) -->
+    <section style="background:#FFFFFF;border:1px solid #ECEAE4;border-radius:20px;padding:22px 24px 20px;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-top:18px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em">Plays over time</h2>
+          <p style="margin:4px 0 0;font-size:12.5px;color:#8B867D"><b style="color:#191714;font-weight:700">{{ totalDl }}</b> {{ chartSub }}</p>
+        </div>
+        <sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ eraChips }}" as="p" hint-placeholder-count="2">
+              <span style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#4A463F;background:#FFFFFF;border:1px solid #E7E4DD;border-radius:20px;padding:6px 11px"><span style="width:9px;height:9px;border-radius:3px;background:{{ p.color }}"></span>{{ p.name }}</span>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notAll }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ toggles }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.onClick }}" style="{{ p.chipStyle }}">
+                <span style="width:9px;height:9px;border-radius:3px;background:{{ p.dotColor }}"></span>
+                {{ p.name }}
+                <span style="font-weight:700;opacity:.65">{{ p.value }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="position:relative;height:320px;margin-top:18px">
+        <sc-for list="{{ yTicks }}" as="yt" hint-placeholder-count="5">
+          <div style="position:absolute;left:0;top:{{ yt.topPct }}%;transform:translateY(-50%);font-size:10px;font-weight:600;color:#B8B3AA;width:44px">{{ yt.label }}</div>
+        </sc-for>
+        <div onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:absolute;left:52px;right:0;top:0;bottom:0;cursor:crosshair">
+          <sc-for list="{{ yTicks }}" as="yt" hint-placeholder-count="5">
+            <div style="position:absolute;left:0;right:0;top:{{ yt.topPct }}%;height:1px;background:#F0EEE8;pointer-events:none"></div>
+          </sc-for>
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+            <sc-for list="{{ layers }}" as="layer" hint-placeholder-count="4">
+              <polygon points="{{ layer.poly }}" fill="{{ layer.color }}" fill-opacity="{{ layer.fillOp }}" stroke="none"></polygon>
+              <polyline points="{{ layer.line }}" fill="none" stroke="{{ layer.lineStroke }}" stroke-width="{{ layer.sw }}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            </sc-for>
+          </svg>
+          <sc-if value="{{ annotation }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:{{ annotation.leftPct }}%;top:0;bottom:0;width:0;border-left:1.5px dashed rgba(25,23,20,.5);pointer-events:none"></div>
+            <div style="position:absolute;left:{{ annotation.leftPct }}%;top:-4px;transform:translateX(-94%);background:#191714;color:#fff;font-size:10px;font-weight:700;border-radius:20px;padding:4px 11px;white-space:nowrap;pointer-events:none;z-index:5">{{ annotation.label }}</div>
+          </sc-if>
+          <sc-if value="{{ hover }}" hint-placeholder-val="{{ false }}">
+            <div style="{{ hover.guideStyle }}"></div>
+            <div style="{{ hover.boxStyle }}">
+              <div style="font-size:11px;font-weight:700;color:#8B867D;margin-bottom:8px">{{ hover.label }}</div>
+              <sc-for list="{{ hover.rows }}" as="r" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+                  <span style="width:8px;height:8px;border-radius:3px;background:{{ r.color }};flex:none"></span>
+                  <span style="font-size:11.5px;color:#4A463F">{{ r.name }}</span>
+                  <span style="margin-left:auto;font-size:11.5px;font-weight:700;color:#191714">{{ r.val }}</span>
+                </div>
+              </sc-for>
+              <sc-if value="{{ hover.tot }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:8px;margin-top:7px;padding-top:7px;border-top:1px solid #F0EEE8">
+                  <span style="font-size:11.5px;font-weight:700;color:#8B867D">Total (mixed units)</span>
+                  <span style="margin-left:auto;font-size:12.5px;font-weight:800">{{ hover.tot }}</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="position:relative;height:16px;margin-left:52px;margin-top:8px">
+        <sc-for list="{{ axisTicks }}" as="t" hint-placeholder-count="7">
+          <div style="position:absolute;left:{{ t.leftPct }}%;transform:translateX(-50%);font-size:10.5px;font-weight:500;color:#8B867D;white-space:nowrap">{{ t.label }}</div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:16px 0 0 52px;font-size:11px;color:#8B867D">
+          <span style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:10px;color:#A8A399">Coverage</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:3px;background:#1DB954"></span>Spotify · Jan 2017 →</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:3px;background:#F2683C"></span>Megaphone (incl. Apple) · Mar 2024 →</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:3px;background:#F5333F"></span>YouTube · Apr 2026 →</span>
+        </div>
+      </sc-if>
+    </section>
+
+    <!-- PLATFORM BREAKDOWN + SPOTIFY FOLLOWERS -->
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:18px">
+      <section style="background:#FFFFFF;border:1px solid #ECEAE4;border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(0,0,0,.03)">
+        <h2 style="margin:0 0 3px;font-size:16px;font-weight:800;letter-spacing:-.02em">Platform breakdown</h2>
+        <p style="margin:0 0 20px;font-size:12.5px;color:#8B867D">{{ breakdownSub }}</p>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <sc-for list="{{ breakdown }}" as="b" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:13px">
+              <div style="width:34px;height:34px;border-radius:9px;background:{{ b.soft }};display:grid;place-items:center;flex:none;font-weight:800;font-size:14px;color:{{ b.color }}">{{ b.initial }}</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px">
+                  <span style="font-size:13px;font-weight:700">{{ b.name }}</span>
+                  <span style="font-size:12px;color:#8B867D"><b style="color:#191714;font-weight:700">{{ b.count }}</b> · {{ b.pct }}</span>
+                </div>
+                <div style="height:9px;border-radius:5px;background:#F0EEE8;overflow:hidden">
+                  <div style="height:100%;border-radius:5px;width:{{ b.barPct }};background:{{ b.color }}"></div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background:#FFFFFF;border:1px solid #ECEAE4;border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(0,0,0,.03);display:flex;flex-direction:column">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div>
+            <h2 style="margin:0 0 3px;font-size:16px;font-weight:800;letter-spacing:-.02em">Spotify followers</h2>
+            <p style="margin:0;font-size:12.5px;color:#8B867D">Daily series · trailing 12 weeks · Spotify only</p>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:22px;font-weight:800;letter-spacing:-.02em">{{ totalFollowers }}</div>
+            <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#1B9E4B;background:rgba(29,164,74,.12);border-radius:7px;padding:3px 7px;margin-top:4px">▲ +{{ newFollowers }} this wk</span>
+          </div>
+        </div>
+        <div style="flex:1;min-height:150px;margin-top:16px">
+          <svg viewBox="0 0 560 150" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible">
+            <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DB954" stop-opacity="0.22"></stop><stop offset="1" stop-color="#1DB954" stop-opacity="0"></stop></linearGradient></defs>
+            <polygon points="{{ garea }}" fill="url(#ga)" stroke="none"></polygon>
+            <polyline points="{{ gline }}" fill="none" stroke="#1DB954" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></polyline>
+          </svg>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:500;color:#8B867D;margin-top:6px">
+          <span>12 wks ago</span><span>8 wks</span><span>4 wks</span><span>Now</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- TOP EPISODES -->
+    <section style="background:#FFFFFF;border:1px solid #ECEAE4;border-radius:20px;padding:22px 24px 8px;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <h2 style="margin:0 0 3px;font-size:16px;font-weight:800;letter-spacing:-.02em">Top episodes</h2>
+          <p style="margin:0;font-size:12.5px;color:#8B867D">Ranked by Megaphone downloads · {{ tfLabel }} · trend vs trailing-20 median</p>
+        </div>
+        <a style="font-size:12.5px;font-weight:700;color:{{ accent }};text-decoration:none;cursor:pointer">View all episodes →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:28px 1fr 150px 130px 88px;gap:14px;align-items:center;padding:0 4px 10px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#A8A399;border-bottom:1px solid #F0EEE8">
+        <span>#</span><span>Episode</span><span>Source mix</span><span style="text-align:right">Downloads</span><span style="text-align:right">vs T20</span>
+      </div>
+      <sc-for list="{{ episodes }}" as="e" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:28px 1fr 150px 130px 88px;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid #F5F3EE">
+          <span style="font-size:14px;font-weight:800;color:#C7C3BA;text-align:center">{{ e.rank }}</span>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.title }}</div>
+            <div style="font-size:11.5px;color:#8B867D;margin-top:2px">Published {{ e.date }}</div>
+          </div>
+          <div style="display:flex;height:8px;border-radius:5px;overflow:hidden;background:#F0EEE8;width:130px">
+            <sc-for list="{{ e.split }}" as="seg" hint-placeholder-count="3">
+              <div style="width:{{ seg.w }};background:{{ seg.color }}"></div>
+            </sc-for>
+          </div>
+          <span style="font-size:15px;font-weight:800;text-align:right;letter-spacing:-.02em">{{ e.dl }}</span>
+          <span style="font-size:12.5px;font-weight:700;text-align:right;color:{{ e.deltaColor }}">{{ e.arrow }} {{ e.deltaText }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+  </main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#6C4CF0&quot;,&quot;options&quot;:[&quot;#6C4CF0&quot;,&quot;#0E7C6B&quot;,&quot;#C6462E&quot;,&quot;#1E63C4&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;chartMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Stacked area&quot;,&quot;Lines&quot;],&quot;default&quot;:&quot;Stacked area&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Chart&quot;},&quot;sparklines&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Style&quot;}}">
+class Component extends DCLogic {
+  state = { tf: '7d', hidden: {}, hover: null };
+
+  PLATFORMS = [
+    { key:'megaphone', name:'Downloads', unit:'downloads', color:'#F2683C', soft:'rgba(242,104,60,.13)', full:'Megaphone (incl. Apple)' },
+    { key:'youtube',   name:'YouTube views', unit:'views', color:'#F5333F', soft:'rgba(245,51,63,.12)', full:'YouTube' },
+    { key:'spotify',   name:'Spotify plays', unit:'plays', color:'#1DB954', soft:'rgba(29,185,84,.13)', full:'Spotify' },
+  ];
+  base = {
+    megaphone:[13900,11050,9700,9150,8580,8100,7640],
+    youtube:[8200,7100,6400,5900,5400,4900,4280],
+    spotify:[3600,3100,2700,2500,2400,2200,2140],
+  };
+  BOUNDARY = 87; // Apr 2024, months since Jan 2017
+
+  fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  sum(a){ return a.reduce((x,y)=>x+y,0); }
+  seed(s){ let x=s||1; return ()=>{ x=(x*1103515245+12345)&0x7fffffff; return x/0x7fffffff; }; }
+  hexRgba(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; }
+
+  seriesFor(tf){
+    if(tf==='7d') return { labels:['Oct 5','Oct 6','Oct 7','Oct 8','Oct 9','Oct 10','Oct 11'], data:this.base, tick:1 };
+    const n = tf==='30d'?30:90;
+    const rnd=this.seed(n); const data={};
+    this.PLATFORMS.forEach(p=>{
+      const avg=this.sum(this.base[p.key])/7; const arr=[];
+      for(let i=0;i<n;i++){
+        const trend=1+(i/n)*0.4;
+        const weekly=(i%7===0)?1.7:(i%7===1?1.3:(i%7===2?1.08:0.9));
+        const noise=0.86+rnd()*0.28;
+        arr.push(Math.round(avg*trend*weekly*noise));
+      }
+      data[p.key]=arr;
+    });
+    const labels=[]; const end=new Date(2026,9,11);
+    for(let i=0;i<n;i++){ const d=new Date(end); d.setDate(d.getDate()-(n-1-i)); labels.push(d.toLocaleString('en-US',{month:'short',day:'numeric'})); }
+    return { labels, data, tick: tf==='30d'?5:14 };
+  }
+
+  stitched(){
+    const N=114; // Jan 2017 .. Jun 2026, monthly
+    const B=this.BOUNDARY;
+    const rnd=this.seed(42);
+    const labels=[], vals=[];
+    for(let i=0;i<N;i++){
+      const y=2017+Math.floor(i/12), m=i%12;
+      labels.push(new Date(y,m,1).toLocaleString('en-US',{month:'short',year:'numeric'}));
+      let v;
+      if(i<B){ v=(1600+7800*Math.pow(i/B,1.5))*(0.9+rnd()*0.24); }
+      else { const t=(i-B)/(N-1-B); v=(31000+17000*t)*(0.92+rnd()*0.18); }
+      vals.push(Math.round(v));
+    }
+    return { labels, vals, B, N };
+  }
+
+  spark(arr){
+    const w=64,h=22,n=arr.length,mn=Math.min(...arr),mx=Math.max(...arr),rng=(mx-mn)||1;
+    return arr.map((v,i)=>(n===1?0:i/(n-1)*w).toFixed(1)+','+(h-((v-mn)/rng)*(h-3)-1.5).toFixed(1)).join(' ');
+  }
+
+  renderVals(){
+    const accent = this.props.accent || '#6C4CF0';
+    const accentSoft = this.hexRgba(accent,0.11);
+    const chartMode = this.props.chartMode || 'Stacked area';
+    const showSpark = this.props.sparklines !== false;
+
+    const tf=this.state.tf;
+    const isAll = tf==='all';
+    const tfLabel = tf==='7d'?'last 7 days': tf==='30d'?'last 30 days': tf==='90d'?'last 90 days':'all time · Jan 2017 → today';
+
+    const W=1000,H=300;
+    let layers=[], axisTicks=[], yTicks=[], toggles=[], eraChips=[], hover=null, annotation=null;
+    let totalDl='', chartSub='', kpis=[], breakdown=[], breakdownSub='';
+
+    const mkKpi=(k)=>({ ...k,
+      deltaText:k.d, arrow:k.neutral?'':'▲',
+      deltaBg:k.neutral?'#F0EEE8':(k.up?'rgba(29,164,74,.12)':'rgba(214,68,58,.12)'),
+      deltaColor:k.neutral?'#77726A':(k.up?'#1B9E4B':'#D6443A'),
+      arrow:k.neutral?'—':(k.up?'▲':'▼') });
+
+    if(isAll){
+      // ---- stitched all-time timeline ----
+      const S=this.stitched();
+      const N=S.N, B=S.B;
+      const maxAxis=Math.max(...S.vals)*1.12;
+      const x=i=> i/(N-1)*W, y=v=> H-(v/maxAxis)*H;
+      const pts=(a,b)=> S.vals.slice(a,b+1).map((v,j)=>x(a+j).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+      const seg1=pts(0,B), seg2=pts(B,N-1);
+      layers=[
+        { color:'#1DB954', line:seg1, poly:seg1+' '+x(B).toFixed(1)+','+H+' 0,'+H, fillOp:0.10, sw:2.4, lineStroke:'#1DB954' },
+        { color:'#F2683C', line:seg2, poly:seg2+' '+W+','+H+' '+x(B).toFixed(1)+','+H, fillOp:0.10, sw:2.4, lineStroke:'#F2683C' },
+      ];
+      annotation={ leftPct:(B/(N-1)*100).toFixed(2), label:'Apr 2024 · source change: Spotify plays → Megaphone downloads' };
+      for(let i=0;i<N;i+=24) axisTicks.push({ label:String(2017+i/12), leftPct:i/(N-1)*100 });
+      axisTicks.push({ label:'Jun 2026', leftPct:100 });
+      yTicks=[1,0.75,0.5,0.25,0].map(f=>({ label:this.fmt(maxAxis*f), topPct:(1-f)*100 }));
+      eraChips=[
+        { name:'Spotify plays · 2017 – Mar 2024 (Anchor era)', color:'#1DB954' },
+        { name:'Megaphone downloads · Apr 2024 → (all apps incl. Apple)', color:'#F2683C' },
+      ];
+      totalDl=this.fmt(this.sum(S.vals));
+      chartSub='stitched monthly · Spotify plays then Megaphone downloads · units differ across the boundary';
+      if(this.state.hover!=null){
+        const idx=Math.max(0,Math.min(N-1,this.state.hover));
+        const leftPct=idx/(N-1)*100;
+        const pre=idx<B;
+        hover={ label:S.labels[idx], tot:null,
+          rows:[{ name:pre?'Spotify plays (Anchor era)':'Megaphone downloads · incl. Apple', color:pre?'#1DB954':'#F2683C', val:this.fmt(S.vals[idx]) }],
+          guideStyle:{ position:'absolute', left:leftPct+'%', top:0, bottom:0, width:'1.5px', background:'rgba(25,23,20,.25)', transform:'translateX(-.75px)', pointerEvents:'none' },
+          boxStyle:{ position:'absolute', top:'26px', left:leftPct+'%', transform: leftPct>60?'translateX(calc(-100% - 14px))':'translateX(14px)',
+            background:'#FFFFFF', border:'1px solid #ECEAE4', boxShadow:'0 10px 28px rgba(0,0,0,.13)', borderRadius:'13px', padding:'12px 14px', minWidth:'190px', pointerEvents:'none', zIndex:6 } };
+      }
+      kpis=[
+        { label:'Total Plays (mixed units)', value:'1.99M', d:'all-time', neutral:true, color:accent, spark:this.spark(S.vals.filter((_,i)=>i%10===0)) },
+        { label:'Downloads · Megaphone', value:'1.25M', d:'since Mar 2024', neutral:true, color:'#F2683C', spark:this.spark(S.vals.slice(B).filter((_,i)=>i%2===0)) },
+        { label:'Spotify Plays', value:'526K', d:'since 2017', neutral:true, color:'#1DB954', spark:this.spark(S.vals.slice(0,B).filter((_,i)=>i%8===0)) },
+        { label:'YouTube Views', value:'214K', d:'since Apr 2026', neutral:true, color:'#F5333F', spark:this.spark([2,3,4,4,5,6,7,8,8,9,10,11]) },
+        { label:'Spotify Listeners', value:'3.4K', d:'daily avg', neutral:true, color:'#1DB954', spark:this.spark([30,31,33,32,34,35,34,36,37,36,38,39]) },
+        { label:'Spotify Followers', value:'19,412', d:'current', neutral:true, color:'#1DB954', spark:this.spark([180,183,185,187,188,190,191,192,193,194,194,194]) },
+        { label:'YouTube Watch Hours', value:'48.9K h', d:'since Apr 2026', neutral:true, color:'#F5333F', spark:this.spark([2,3,4,5,5,6,7,8,9,10,10,11]) },
+        { label:'Avg. View Duration · YT', value:'13m 42s', d:'current', neutral:true, color:'#8B867D', spark:this.spark([15,14,15,13,14,13,14,13,13,14,13,13]) },
+      ].map(mkKpi);
+      const allTot=1990000;
+      breakdown=[
+        { name:'Megaphone (incl. Apple)', color:'#F2683C', soft:'rgba(242,104,60,.13)', initial:'M', count:'1,250,000 downloads', pct:'62.8%', barPct:'100%' },
+        { name:'Spotify', color:'#1DB954', soft:'rgba(29,185,84,.13)', initial:'S', count:'526,000 plays', pct:'26.4%', barPct:'42%' },
+        { name:'YouTube', color:'#F5333F', soft:'rgba(245,51,63,.12)', initial:'Y', count:'214,000 views', pct:'10.8%', barPct:'17%' },
+      ];
+      breakdownSub='Share of all-time Total Plays · mixed units (downloads + plays + views) · coverage differs per source';
+    } else {
+      // ---- windowed per-source view ----
+      const S=this.seriesFor(tf);
+      const N=S.labels.length;
+      const sums={}; this.PLATFORMS.forEach(p=> sums[p.key]=this.sum(S.data[p.key]));
+      const tot = this.sum(this.PLATFORMS.map(p=>sums[p.key]));
+      totalDl=this.fmt(tot);
+      chartSub='total plays (downloads + views + plays · mixed units) · '+tfLabel;
+
+      const vis=this.PLATFORMS.filter(p=>!this.state.hidden[p.key]);
+      const x=i=> N===1?W/2:i/(N-1)*W;
+      let maxAxis=1;
+      if(vis.length){
+        if(chartMode==='Stacked area'){
+          const totals=S.labels.map((_,i)=>this.sum(vis.map(p=>S.data[p.key][i])));
+          maxAxis=Math.max(...totals,1)*1.1;
+          const y=v=> H-(v/maxAxis)*H;
+          let prev=new Array(N).fill(0);
+          vis.forEach(p=>{
+            const cum=prev.map((c,i)=>c+S.data[p.key][i]);
+            const top=cum.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+            const bot=prev.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).reverse().join(' ');
+            layers.push({ color:p.color, poly:top+' '+bot, line:top, fillOp:0.92, sw:1.6, lineStroke:'#FFFFFF' });
+            prev=cum;
+          });
+        } else {
+          maxAxis=Math.max(...vis.map(p=>Math.max(...S.data[p.key])),1)*1.15;
+          const y=v=> H-(v/maxAxis)*H;
+          vis.forEach(p=>{
+            const line=S.data[p.key].map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+            layers.push({ color:p.color, poly:line+' '+x(N-1).toFixed(1)+','+H+' '+x(0).toFixed(1)+','+H, line, fillOp:0.12, sw:2.6, lineStroke:p.color });
+          });
+        }
+      }
+      S.labels.forEach((l,i)=>{ if(i%S.tick===0||i===N-1) axisTicks.push({ label:l, leftPct:(N===1?50:i/(N-1)*100) }); });
+      yTicks=[1,0.75,0.5,0.25,0].map(f=>({ label:this.fmt(maxAxis*f), topPct:(1-f)*100 }));
+
+      toggles=this.PLATFORMS.map(p=>{
+        const off=!!this.state.hidden[p.key];
+        return { name:p.name, value:this.fmt(sums[p.key]), dotColor:off?'#C7C3BA':p.color,
+          onClick:()=> this.setState(s=>({ hidden:{...s.hidden,[p.key]:!s.hidden[p.key]}, hover:null })),
+          chipStyle:{ display:'inline-flex', alignItems:'center', gap:'7px', fontFamily:'inherit', fontSize:'11.5px', fontWeight:600,
+            color: off?'#B0ABA1':'#4A463F', background: off?'#FAF9F6':'#FFFFFF', border:'1px solid #E7E4DD', borderRadius:'20px',
+            padding:'6px 11px', cursor:'pointer', textDecoration: off?'line-through':'none', opacity: off?0.7:1 } };
+      });
+
+      if(this.state.hover!=null && vis.length){
+        const idx=Math.max(0,Math.min(N-1,this.state.hover));
+        const leftPct=N===1?50:idx/(N-1)*100;
+        hover={ label:S.labels[idx], tot:this.fmt(this.sum(vis.map(p=>S.data[p.key][idx]))),
+          rows:vis.map(p=>({ name:p.name, color:p.color, val:this.fmt(S.data[p.key][idx]) })),
+          guideStyle:{ position:'absolute', left:leftPct+'%', top:0, bottom:0, width:'1.5px', background:'rgba(25,23,20,.25)', transform:'translateX(-.75px)', pointerEvents:'none' },
+          boxStyle:{ position:'absolute', top:'8px', left:leftPct+'%', transform: leftPct>60?'translateX(calc(-100% - 14px))':'translateX(14px)',
+            background:'#FFFFFF', border:'1px solid #ECEAE4', boxShadow:'0 10px 28px rgba(0,0,0,.13)', borderRadius:'13px', padding:'12px 14px', minWidth:'156px', pointerEvents:'none', zIndex:6 } };
+      }
+
+      const uF = tf==='7d'?1: tf==='30d'?3.3:7.4;
+      const fF = tf==='7d'?1: tf==='30d'?3.9:10.6;
+      kpis=[
+        { label:'Total Plays (mixed units)', value:this.fmt(tot), d:'12.4%', up:true, color:accent, spark:this.spark(S.data.megaphone) },
+        { label:'Downloads · incl. Apple', value:this.fmt(sums.megaphone), d:'9.1%', up:true, color:'#F2683C', spark:this.spark(S.data.megaphone) },
+        { label:'YouTube Views', value:this.fmt(sums.youtube), d:'18.7%', up:true, color:'#F5333F', spark:this.spark(S.data.youtube) },
+        { label:'Spotify Plays', value:this.fmt(sums.spotify), d:'6.2%', up:true, color:'#1DB954', spark:this.spark(S.data.spotify) },
+        { label:'Spotify Listeners', value:this.fmt(21300*uF), d:'8.1%', up:true, color:'#1DB954', spark:this.spark([32,34,33,36,38,40,44,43,46,47,49,52]) },
+        { label:'Spotify Followers', value:'+'+this.fmt(118*fF), d:'22.4%', up:true, color:'#1DB954', spark:this.spark([1,2,2,3,2,4,5,4,6,7,8,9]) },
+        { label:'YouTube Watch Hours', value:this.fmt(sums.youtube*13.7/60)+'h', d:'15.3%', up:true, color:'#F5333F', spark:this.spark(S.data.youtube) },
+        { label:'Avg. View Duration · YT', value:'13m 42s', d:'2.1%', up:false, color:'#8B867D', spark:this.spark([15,14,15,13,14,13,14,13,13,14,13,13]) },
+      ].map(mkKpi);
+
+      const maxSum=Math.max(...this.PLATFORMS.map(p=>sums[p.key]));
+      breakdown=this.PLATFORMS.map(p=>({ name:p.full, color:p.color, soft:p.soft, initial:p.full[0],
+        count:this.fmt(sums[p.key])+' '+p.unit, pct:((sums[p.key]/tot)*100).toFixed(1)+'%', barPct:(sums[p.key]/maxSum*100)+'%' }));
+      breakdownSub='Share of Total Plays · mixed units (downloads + views + plays) · '+tfLabel;
+    }
+
+    // ---- Spotify followers panel (Tier 2 daily series, ~19.4K) ----
+    const gvals=[18620,18690,18740,18800,18860,18930,18990,19060,19140,19230,19320,19412];
+    const gW=560,gH=150,gmax=Math.max(...gvals)*1.003,gmin=Math.min(...gvals)*0.997;
+    const gx=i=>i/(gvals.length-1)*gW, gy=v=>gH-((v-gmin)/(gmax-gmin))*gH;
+    const gline=gvals.map((v,i)=>gx(i).toFixed(1)+','+gy(v).toFixed(1)).join(' ');
+    const garea=gline+' '+gW+','+gH+' 0,'+gH;
+
+    // ---- Top episodes ----
+    const epRaw=[
+      { t:'The Power of Saying No — with James Clear', date:'Oct 6', dl:24180, d:'31%', up:true, sp:[50,35,15] },
+      { t:'Your Focus Is Your Superpower', date:'Oct 3', dl:19640, d:'12%', up:true, sp:[48,36,16] },
+      { t:'The Domino Effect of Small Wins', date:'Sep 29', dl:17220, d:'4%', up:false, sp:[53,31,16] },
+      { t:'Deep Work in a Distracted World', date:'Sep 26', dl:15050, d:'7%', up:true, sp:[51,34,15] },
+      { t:'One Question That Simplifies Everything', date:'Sep 22', dl:12880, d:'9%', up:false, sp:[49,33,18] },
+    ];
+    const episodes=epRaw.map((e,i)=>({ rank:i+1, title:e.t, date:e.date, dl:this.fmt(e.dl),
+      deltaText:e.d, deltaColor:e.up?'#1B9E4B':'#D6443A', arrow:e.up?'▲':'▼',
+      split:this.PLATFORMS.map((p,pi)=>({ color:p.color, w:e.sp[pi]+'%' })) }));
+
+    const N_hover = isAll ? 114 : this.seriesFor(tf).labels.length;
+
+    return {
+      accent, accentSoft, showSpark, tf, tfLabel, isAll, notAll:!isAll,
+      kpis, layers, axisTicks, yTicks, toggles, eraChips, totalDl, chartSub, hover, annotation,
+      breakdown, breakdownSub, gline, garea, totalFollowers:'19,412', newFollowers:'92',
+      episodes,
+      onMove:(e)=>{ const w=e.currentTarget.clientWidth||1; this.setState({ hover:Math.round(e.nativeEvent.offsetX/w*(N_hover-1)) }); },
+      onLeave:()=> this.setState({ hover:null }),
+      setTf:(e)=> this.setState({ tf:e.target.value, hover:null, hidden:{} }),
+    };
+  }
+}
+</script>
+</body>
+</html>

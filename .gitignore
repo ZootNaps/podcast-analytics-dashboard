@@ -1,0 +1,29 @@
+.env
+data/
+node_modules/
+
+# Browser-automation artifacts (may contain session tokens/cookies)
+.playwright-mcp/
+*.har
+storage-state*.json
+playwright-report/
+
+# Build & toolchain artifacts (added by T1.1 scaffolding)
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+logs/
+
+# Client-private material — the repo is public; these never leave this machine
+# (agency name, account ids, real analytics totals, per-episode numbers).
+docs/private/
+tests/ground_truth_local.py
+# Third-party product screenshots kept only as local design reference.
+references/flightcast-*.png
+references/.png

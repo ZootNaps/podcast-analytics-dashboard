@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Unique reverse-DNS name for this LaunchAgent. -->
+	<key>Label</key>
+	<string>com.gus.podcast-sync</string>
+
+	<!-- The one thing launchd runs: our wrapper script, by ABSOLUTE path.
+	     (launchd does not search PATH, so a bare "daily_sync.sh" would fail.) -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/gusjoseph/Developer/podcast-dashboard/scripts/daily_sync.sh</string>
+	</array>
+
+	<!-- Run once a day at 06:00 local time. If the Mac was ASLEEP at 06:00,
+	     launchd runs the job once on wake; multiple missed times coalesce into
+	     a single run (Apple-documented). If the Mac was POWERED OFF, the run is
+	     skipped until the next 06:00 — the sync's 14-day trailing window backfills
+	     whatever was missed either way (ADR-4). -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>6</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+
+	<!-- Belt-and-suspenders: launchd inherits almost no environment, so set the
+	     PATH here too. Must cover uv (/opt/homebrew/bin), node+npm
+	     (/usr/local/bin), and sqlite3 (/usr/bin). The script sets PATH again
+	     itself; this makes the job survive even if that line is ever edited. -->
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+
+	<!-- All output (both steps + errors) appended to one human-readable log. -->
+	<key>StandardOutPath</key>
+	<string>/Users/gusjoseph/Developer/podcast-dashboard/logs/launchd-sync.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/gusjoseph/Developer/podcast-dashboard/logs/launchd-sync.log</string>
+
+	<!-- Do NOT run at load/boot — only on the schedule above. -->
+	<key>RunAtLoad</key>
+	<false/>
+</dict>
+</plist>

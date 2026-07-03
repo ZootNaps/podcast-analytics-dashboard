@@ -1,0 +1,34 @@
+[project]
+name = "podcast-dashboard-pullers"
+version = "0.1.0"
+description = "Python puller suite: Megaphone/YouTube/Spotify sync + backfill for the podcast dashboard"
+requires-python = ">=3.12"
+dependencies = [
+    "google-auth-oauthlib>=1.4.0",
+    "playwright>=1.61",
+    "spotifyconnector>=0.8.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pullers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "pullers"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["data", "node_modules", ".next", "references"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

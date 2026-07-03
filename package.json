@@ -1,0 +1,44 @@
+{
+  "name": "podcast-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unified podcast analytics dashboard (Megaphone + Spotify + YouTube) for The ONE Thing",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "validate": "node scripts/validate.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "backfill": "uv run python scripts/backfill.py",
+    "backfill:spotify": "uv run python scripts/backfill.py --source=spotify_api",
+    "backfill:megaphone": "uv run python scripts/backfill.py --source=megaphone_export",
+    "pipeline": "uv run python scripts/pipeline.py",
+    "sync": "uv run python -m pullers.orchestrator",
+    "health": "uv run python -m pullers.health",
+    "backup": "uv run python scripts/backup_db.py",
+    "capture:spotify": "uv run python scripts/capture_sessions.py --spotify",
+    "capture:megaphone": "uv run python scripts/capture_sessions.py --megaphone",
+    "spike:spotify": "uv run python scripts/spotify_spike.py"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "next": "^16.2.10",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.2.10",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.9"
+  }
+}
